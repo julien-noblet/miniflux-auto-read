@@ -7,7 +7,7 @@ require (
 	github.com/robfig/cron/v3 v3.0.1
 	github.com/stretchr/testify v1.12.1
 	github.com/testcontainers/testcontainers-go v0.42.0
-	miniflux.app/v2 v2.2.17
+	miniflux.app/v2 v2.3.1
 )
 
 require (
