@@ -24,7 +24,7 @@ var (
 		Name:    "http_request_duration_seconds",
 		Help:    "Duration of HTTP requests in seconds",
 		Buckets: []float64{.005, .01, .025, .05, .1, .25, .5, 1, 2.5, 5, 10},
-	}, []string{"method", "path", "status"})
+	}, []string{"method", "path", statusKey})
 
 	// MinifluxAPIDurationSeconds tracks the duration of calls to the Miniflux API.
 	MinifluxAPIDurationSeconds = promauto.NewHistogramVec(prometheus.HistogramOpts{
@@ -43,5 +43,5 @@ var (
 	HTTPRequestsTotal = promauto.NewCounterVec(prometheus.CounterOpts{
 		Name: "http_requests_total",
 		Help: "Total number of HTTP requests processed",
-	}, []string{"method", "path", "status"})
+	}, []string{"method", "path", statusKey})
 )

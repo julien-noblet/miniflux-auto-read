@@ -11,6 +11,8 @@ import (
 	c "miniflux.app/v2/client"
 )
 
+const statusKey = "status"
+
 // healthzHandler returns the health status of the application.
 func (s *Server) healthzHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
@@ -29,7 +31,7 @@ func (s *Server) healthzHandler(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusServiceUnavailable)
 		_ = json.NewEncoder(w).Encode(map[string]interface{}{
-			"status":  "unhealthy",
+			statusKey: "unhealthy",
 			"message": "Cannot connect to Miniflux API",
 			"error":   err.Error(),
 		})
@@ -41,7 +43,7 @@ func (s *Server) healthzHandler(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusServiceUnavailable)
 		_ = json.NewEncoder(w).Encode(map[string]interface{}{
-			"status":  "unhealthy",
+			statusKey: "unhealthy",
 			"message": "Health check timeout",
 		})
 		return
@@ -49,7 +51,7 @@ func (s *Server) healthzHandler(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 		_ = json.NewEncoder(w).Encode(map[string]interface{}{
-			"status":    "healthy",
+			statusKey:   "healthy",
 			"timestamp": time.Now().Format(time.RFC3339),
 		})
 	}
